@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 PY="${PY:-python}"
 MODE="${1:-}"
-TASKS=(${TASKS:-construct_tsp construct_kp construct_asp aco_tsp aco_cvrp aco_bpp})
+TASKS=(${TASKS:-construct_tsp construct_kp construct_asp aco_tsp aco_cvrp aco_bpp circle_packing_square circle_packing_rect heilbronn_convex})
 REPS=(${REPS:-1 2 3})
 BUDGET="${BUDGET:-2000}"
 BATCH_SIZE="${BATCH_SIZE:-20}"

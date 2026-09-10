@@ -1,0 +1,10 @@
+problem_name: heilbronn_convex
+problem_type: constructive
+obj_type: max
+problem_size: 13
+description: >-
+  Heilbronn (Convex): construct 13 planar points maximizing the smallest area
+  among all 286 triangles, divided by the convex-hull area of the complete
+  point set. This normalized objective is invariant to translation, rotation,
+  and uniform scaling. The AlphaEvolve reference is about 0.030936889.
+  Invalid shapes, non-finite coordinates, and degenerate hulls are rejected.

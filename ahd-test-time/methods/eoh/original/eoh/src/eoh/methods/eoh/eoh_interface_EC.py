@@ -141,12 +141,33 @@ class InterfaceEC():
 
     def population_generation(self):
         population = []
+        seed_code = getattr(self.interface_eval, "seed_code", None)
+        if seed_code:
+            seed_objective = self._evaluate_code_with_timeout(seed_code)
+            if np.isfinite(seed_objective):
+                population.append({
+                    'algorithm': 'Task-provided deterministic feasible baseline.',
+                    'code': seed_code,
+                    'objective': np.round(seed_objective, 5),
+                    'other_inf': {'task_seed': True},
+                })
+                print(
+                    f"Seeded initial population with objective "
+                    f"{population[0]['objective']}.",
+                    flush=True,
+                )
+            else:
+                print("Warning: task seed is invalid; falling back to LLM initialization.", flush=True)
         max_attempts = max(1, int(getattr(self.paras, "ec_init_attempts", 1)))
         attempts = 0
 
         while len(population) < self.pop_size and (attempts < max_attempts or len(population) == 0):
             attempts += 1
-            _, pop = self.get_algorithm([], 'i1')
+            _, pop = self.get_algorithm(
+                [],
+                'i1',
+                offspring_count=self.pop_size - len(population),
+            )
             valid_count = 0
             added_count = 0
             for p in pop:

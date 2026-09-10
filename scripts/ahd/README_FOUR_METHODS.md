@@ -41,7 +41,7 @@ PY=/path/to/python \
 bash scripts/ahd/start_llama31_8b_servers.sh
 ```
 
-Then run one method. The default task set contains all six AHD tasks, with
+Then run one method. The default task set contains all nine AHD tasks, with
 three repetitions and a budget of 2,000 model generations:
 
 ```bash

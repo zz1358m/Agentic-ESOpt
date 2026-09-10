@@ -28,6 +28,18 @@ class Probs:
             from .optimization.bpp_offline_aco import run
             self.prob = run.BPPOFFLINEACO(paras=paras)
             print(f"- Prob {paras.problem} loaded")
+        elif paras.problem == "circle_packing_square":
+            from .optimization.circle_packing_square import run
+            self.prob = run.CIRCLEPACKINGSQUARE(paras=paras)
+            print(f"- Prob {paras.problem} loaded")
+        elif paras.problem == "circle_packing_rect":
+            from .optimization.circle_packing_rect import run
+            self.prob = run.CIRCLEPACKINGRECT(paras=paras)
+            print(f"- Prob {paras.problem} loaded")
+        elif paras.problem == "heilbronn_convex":
+            from .optimization.heilbronn_convex import run
+            self.prob = run.HEILBRONNCONVEX(paras=paras)
+            print(f"- Prob {paras.problem} loaded")
         else:
             raise ValueError(f"Unsupported problem in the maintained AHD runner: {paras.problem}")
     def get_problem(self):

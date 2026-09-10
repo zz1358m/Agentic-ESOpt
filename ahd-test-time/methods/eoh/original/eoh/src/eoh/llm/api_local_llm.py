@@ -16,6 +16,9 @@ class InterfaceLocalLLM:
         self._timeout = float(timeout) if timeout is not None else 180.0
         self._temperature = float(os.environ.get("LLM_TEMPERATURE", "1.0"))
         self._top_p = float(os.environ.get("LLM_TOP_P", "0.98"))
+        self._max_tokens = int(os.environ.get("LLM_MAX_TOKENS", "768"))
+        if self._max_tokens <= 0:
+            raise ValueError("LLM_MAX_TOKENS must be positive.")
         self._counter = 0
 
     def get_response(self, content: str) -> str:
@@ -33,9 +36,10 @@ class InterfaceLocalLLM:
             data = {
                 'model': 'local',
                 'prompt': content,
-                'max_tokens': 768,
+                'max_tokens': self._max_tokens,
                 'temperature': self._temperature,
                 'top_p': self._top_p,
+                'max_new_tokens': self._max_tokens,
                 'seed': 2024,
             }
             headers = {'Content-Type': 'application/json'}

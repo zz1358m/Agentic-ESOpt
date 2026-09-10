@@ -10,7 +10,7 @@ Agentic-ESOpt/
 |-- math-train-time/          Math env and HTTP/vLLM ES runners
 |-- docvqa-train-time/        DocVQA env, vision server, runners, and tests
 |-- webarena-train-time/      WebArena env, data tools, ES/Trace2Skill/SkillOpt/JITRL
-|-- ahd-test-time/            four AHD methods, six tasks, evaluators, curated programs
+|-- ahd-test-time/            four AHD methods, nine tasks, evaluators, curated programs
 |-- scripts/                  portable task launchers and data validation
 |-- data/                     stable task data/settings contract
 |-- trace2skill-settings/     Math/DocVQA trace-to-skill configs, prompts, and skills

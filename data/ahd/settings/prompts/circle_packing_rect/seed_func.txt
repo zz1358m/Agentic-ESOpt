@@ -1,0 +1,7 @@
+def circle_packing21() -> np.ndarray:
+    radius = 0.1
+    return np.array(
+        [[radius + 2 * radius * i, radius + 2 * radius * j, radius]
+         for j in range(3) for i in range(7)],
+        dtype=float,
+    )

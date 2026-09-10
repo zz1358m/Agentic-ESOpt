@@ -55,7 +55,7 @@ following roles:
 | `math-train-time/` | Math reasoning environment plus HTTP-server and in-process vLLM Dynamic-Agent runners; its `tests/` checks rollout accounting. |
 | `docvqa-train-time/` | DocVQA environment, Hugging Face vision server, HTTP/vLLM runners, data validator, and DocVQA pipeline tests. |
 | `webarena-train-time/` | WebArena/WebRL environment; data preparation and ES runners; Trace2Skill, SkillOpt, and JITRL integrations; versioned skills and local-model templates. |
-| `ahd-test-time/` | Test-time heuristic design for six constructive/ACO tasks. It contains the unified EoH runtime, four-method runner, task evaluators, curated result programs, and ES-adapter regression test. |
+| `ahd-test-time/` | Test-time heuristic design for nine constructive, ACO, and geometry tasks. It contains the unified EoH runtime, four-method runner, task evaluators, curated result programs, and ES-adapter regression tests. |
 | `scripts/` | User-facing launchers grouped by task. `settings.example.env` is the machine-local settings template and `check_data.py` validates the data contract. |
 | `data/` | Stable data locations. `data/ahd/settings/` holds AHD YAML/prompt definitions, `data/ahd/datasets/` holds its small datasets, and `data/trace2skill/` holds versioned Math manifests/data. Large local datasets remain ignored. |
 | `trace2skill-settings/` | Math and DocVQA Trace2Skill configs, analysis/evolution prompts, data preparation, trace-to-skill script, and current `SKILL.md` files. |
@@ -377,9 +377,17 @@ state, schedules, history, and replay; it is adapted to this repository's ES
 environment rather than carrying an incompatible second ES implementation.
 
 Supported tasks are `construct_tsp`, `construct_kp`, `construct_asp`,
-`aco_tsp`, `aco_cvrp`, and `aco_bpp`. Their settings and prompts are in
-`data/ahd/settings/`; task datasets are in `data/ahd/datasets/` (constructive
-ASP creates its instances internally).
+`aco_tsp`, `aco_cvrp`, `aco_bpp`, `circle_packing_square`,
+`circle_packing_rect`, and `heilbronn_convex`. Their settings and prompts are
+in `data/ahd/settings/`; task datasets are in `data/ahd/datasets/`. ASP and
+the three geometry tasks create their instances internally.
+
+The geometry contracts follow the three inference-time open problems in
+[BES](https://arxiv.org/abs/2605.28814): 26 circles in a unit square maximize
+sum of radii; 21 circles in a variable-aspect, perimeter-4 rectangle maximize
+sum of radii; and 13 planar points maximize minimum triangle area divided by
+their convex-hull area. Run one directly with, for example,
+`scripts/ahd/run.sh circle_packing_square train eoh`.
 
 ### Start the model services
 
@@ -450,9 +458,9 @@ scripts/ahd/run.sh construct_tsp train sample_es
 `cache/active_runs/`; a dynamic run stores replayable model state at
 `<run>/results/es/history.json`.
 
-### Run all six tasks and three repetitions
+### Run all nine tasks and three repetitions
 
-The batch launcher accepts four names and defaults to all six tasks,
+The batch launcher accepts four names and defaults to all nine tasks,
 repetitions `1 2 3`, batch size 20, and budget 2000:
 
 ```bash

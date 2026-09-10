@@ -1,0 +1,11 @@
+problem_name: circle_packing_rect
+problem_type: constructive
+obj_type: max
+problem_size: 21
+description: >-
+  Circle Packing (Rectangle): construct 21 non-overlapping variable-radius
+  circles whose minimum axis-aligned bounding rectangle has perimeter at most
+  4 (width + height <= 2), maximizing the sum of radii. The rectangle aspect
+  ratio is chosen by the candidate. The best-known reference is about 2.366.
+  Invalid shapes, non-finite values, negative radii, overlaps, and oversized
+  bounding rectangles are rejected.

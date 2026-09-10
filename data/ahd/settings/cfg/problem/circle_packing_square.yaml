@@ -1,0 +1,10 @@
+problem_name: circle_packing_square
+problem_type: constructive
+obj_type: max
+problem_size: 26
+description: >-
+  Circle Packing (Square): construct 26 non-overlapping variable-radius circles
+  inside the unit square [0,1]^2, maximizing the sum of their radii. The
+  best-known reference is about 2.636. Return a deterministic feasible layout;
+  invalid shapes, non-finite values, negative radii, boundary violations, and
+  overlaps are rejected.

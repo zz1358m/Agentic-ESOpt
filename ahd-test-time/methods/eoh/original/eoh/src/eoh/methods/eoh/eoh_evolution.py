@@ -16,8 +16,10 @@ class Evolution():
         self.prompt_other_inf    = prompts.get_other_inf()
         if len(self.prompt_func_inputs) > 1:
             self.joined_inputs = ", ".join("'" + s + "'" for s in self.prompt_func_inputs)
-        else:
+        elif self.prompt_func_inputs:
             self.joined_inputs = "'" + self.prompt_func_inputs[0] + "'"
+        else:
+            self.joined_inputs = "none"
 
         if len(self.prompt_func_outputs) > 1:
             self.joined_outputs = ", ".join("'" + s + "'" for s in self.prompt_func_outputs)

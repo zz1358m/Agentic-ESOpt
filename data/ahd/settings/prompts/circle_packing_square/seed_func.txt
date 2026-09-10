@@ -1,0 +1,8 @@
+def construct_packing() -> tuple:
+    centers = np.array(
+        [[(i + 0.5) / 5.0, (j + 0.5) / 5.0] for j in range(5) for i in range(5)]
+        + [[0.0, 0.0]],
+        dtype=float,
+    )
+    radii = np.array([0.1] * 25 + [0.0], dtype=float)
+    return centers, radii

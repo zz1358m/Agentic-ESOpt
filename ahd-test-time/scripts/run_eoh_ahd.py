@@ -63,6 +63,27 @@ TASKS = {
         "prompt": SETTING_ROOT / "prompts" / "bpp_offline_aco",
         "implemented": True,
     },
+    "circle_packing_square": {
+        "problem": "circle_packing_square",
+        "data": None,
+        "cfg": SETTING_ROOT / "cfg" / "problem" / "circle_packing_square.yaml",
+        "prompt": SETTING_ROOT / "prompts" / "circle_packing_square",
+        "implemented": True,
+    },
+    "circle_packing_rect": {
+        "problem": "circle_packing_rect",
+        "data": None,
+        "cfg": SETTING_ROOT / "cfg" / "problem" / "circle_packing_rect.yaml",
+        "prompt": SETTING_ROOT / "prompts" / "circle_packing_rect",
+        "implemented": True,
+    },
+    "heilbronn_convex": {
+        "problem": "heilbronn_convex",
+        "data": None,
+        "cfg": SETTING_ROOT / "cfg" / "problem" / "heilbronn_convex.yaml",
+        "prompt": SETTING_ROOT / "prompts" / "heilbronn_convex",
+        "implemented": True,
+    },
 }
 
 

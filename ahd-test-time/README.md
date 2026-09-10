@@ -1,7 +1,7 @@
 # AHD (test-time)
 
-This setting maintains four comparable heuristic-design methods across six
-constructive and ACO tasks. All four share
+This setting maintains four comparable heuristic-design methods across nine
+constructive, ACO, and geometric open-problem tasks. All four share
 `scripts/run_eoh_ahd.py` and the single EoH runtime under `methods/eoh/`.
 
 | `--method` | Meaning |
@@ -44,9 +44,23 @@ MODEL=/path/to/model scripts/ahd/start_llama31_8b_servers.sh
 
 `AHD_POP_SIZE` and `AHD_GENERATIONS` control EoH population and horizon. The
 supported task names are `construct_tsp`, `construct_kp`, `construct_asp`,
-`aco_tsp`, `aco_cvrp`, and `aco_bpp`.
+`aco_tsp`, `aco_cvrp`, `aco_bpp`, `circle_packing_square`,
+`circle_packing_rect`, and `heilbronn_convex`.
 
-To run all six tasks with three repetitions, use:
+The last three reproduce the task contracts from the open-problem inference
+suite in [BES](https://arxiv.org/abs/2605.28814): 26 variable-radius circles
+in a unit square, 21 variable-radius circles in a perimeter-4 rectangle, and
+13 planar points maximizing minimum-triangle area normalized by convex-hull
+area. They are deterministic, dataset-free constructive evaluators. For
+example:
+
+```bash
+scripts/ahd/run.sh circle_packing_square train eoh
+scripts/ahd/run.sh circle_packing_rect train sample
+scripts/ahd/run.sh heilbronn_convex train es
+```
+
+To run all nine tasks with three repetitions, use:
 
 ```bash
 BUDGET=1000 bash scripts/ahd/run_four_method_ahd.sh eoh
