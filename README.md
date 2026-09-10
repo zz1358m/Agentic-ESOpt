@@ -14,6 +14,8 @@
   <a href="https://huggingface.co/collections/zz1358m/agentic-esopt-checkpoints-collection">Checkpoints</a>
 </p>
 
+**Update Sept 10th:** Agentic ESOpt can support 30B MoE LLMs. Please find checkpoints in https://huggingface.co/collections/zz1358m/agentic-esopt-checkpoints-collection and wellcome for reimplementation.
+
 Agentic-ESOpt is a full-parameter, backpropagation-free framework for
 fine-tuning long-horizon LLM agents with evolution strategies (ES). It samples
 perturbations around the current model, evaluates the resulting agents with
