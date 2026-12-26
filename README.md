@@ -4,7 +4,7 @@
   </a>
 </h1>
 
-<p align="center"><strong>Fine-Tuning Long-Horizon LLM Agents with Minimal GPU Memory Requirements</strong></p>
+<p align="center"><strong>[ICLR2027] Agentic ESOpt: Fine-Tuning Long-Horizon LLM Agents with Minimal GPU Memory Requirements</strong></p>
 
 <p align="center">
   <a href="README_zh-CN.md">简体中文</a> ·
